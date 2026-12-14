@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Zap, FileText, FileSignature, PanelLeftClose, PanelLeftOpen, House, Users, SlidersHorizontal, UserCog, Briefcase, History } from 'lucide-react';
+import { CheckCircle2, Zap, FileText, FileSignature, PanelLeftClose, PanelLeftOpen, House, Users, SlidersHorizontal, Briefcase, History } from 'lucide-react';
 import { useApp } from '../store';
 import { type Data, type Invoice, type Advance, TODAY, TODAY_LONG, clp, pct, rel, daysTo, short, limitOf, CONS, FERRE, EMBA, RETAIL, acctOf, addLog } from '../data';
 import { ADV_BANK, CESSION, cessionToneBank, type Tone } from '../labels';
@@ -7,7 +7,7 @@ import { Badge, Tabs, Dialog, Alert, Stat, Empty, PageHead, Card, KV, SelBar, Up
 import NotFound from './NotFound';
 import Ayuda from './Ayuda';
 import { splitPage, plural } from './Proveedor';
-import { Participantes, RevisarAlta, Condiciones, Usuarios } from './BancoRed';
+import { Participantes, RevisarAlta, Condiciones } from './BancoRed';
 
 export function counts(d: Data) {
   const adv = d.advances.filter((a) => a.status === 'por_aprobar').length;
@@ -35,7 +35,6 @@ export default function Banco() {
     'Configuración',
     ['condiciones', 'Condiciones', <SlidersHorizontal size={16} />],
     ['historial', 'Historial', <History size={16} />],
-    ['usuarios', 'Usuarios', <UserCog size={16} />],
   ];
   const alias: Record<string, string> = { anticipacion: 'anticipaciones', pagar: 'anticipaciones', factura: 'facturas', reparto: 'facturas', planilla: 'facturas', revisar: 'facturas', cesion: 'cesiones', alta: 'participantes' };
   const cur = alias[name] ?? name;
@@ -71,7 +70,7 @@ export default function Banco() {
           name === 'alta' ? <RevisarAlta name={arg} /> :
           name === 'condiciones' ? <Condiciones key={page} tab={arg} /> :
           name === 'historial' ? <Historial /> :
-          name === 'usuarios' ? <Usuarios /> : name === 'ayuda' ? <Ayuda /> : <NotFound />}
+          name === 'ayuda' ? <Ayuda /> : <NotFound />}
       </main>
     </div>
   );

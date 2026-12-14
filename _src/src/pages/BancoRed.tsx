@@ -372,31 +372,3 @@ function Reglas() {
     </Card>
   );
 }
-
-const AREAS: [string, string][] = [
-  ['Tesorería', '1 jefa de tesorería y 2 operadores'],
-  ['Cobranzas', '1 supervisor y 2 operadores'],
-  ['Operaciones', '1 jefe, 3 operadores y 3 administradores generales'],
-  ['Comercial', '5 usuarios con acceso solo de lectura a toda la plataforma'],
-];
-
-export function Usuarios() {
-  const { d } = useApp();
-  return (
-    <>
-      <PageHead title="Usuarios" sub="Quién del banco usa Passa." />
-      <div className="stack">
-        <Alert title="Los usuarios los crea JusToken">En la POC 1 arrancas con un usuario general con perfil de agente de liquidez, que accede a todas las pantallas y acciones del banco. Si necesitas más usuarios, pídeselos a JusToken e indica qué permisos tiene que tener cada uno. Les llega un correo para ingresar.</Alert>
-        <div className="tbl">
-          <table>
-            <thead><tr><th>Nombre</th><th>Perfil</th><th>Desde</th><th>Último ingreso</th><th>Estado</th></tr></thead>
-            <tbody>{d.users.map((u) => <tr key={u.email}><td><div style={{ fontWeight: 500 }}>{u.name}</div><div className="sub">{u.email}</div></td><td>{u.profile}</td><td className="mono">{u.since}</td><td>{u.last}</td><td><Badge tone="ok">Activo</Badge></td></tr>)}</tbody>
-          </table>
-        </div>
-        <Card title="Roles que informó BCI" sub="Los permisos de cada rol los indica BCI a medida que pide los usuarios." pad={false}>
-          <table><thead><tr><th>Área</th><th>Usuarios</th></tr></thead><tbody>{AREAS.map(([a, u]) => <tr key={a}><td style={{ fontWeight: 500 }}>{a}</td><td>{u}</td></tr>)}</tbody></table>
-        </Card>
-      </div>
-    </>
-  );
-}
